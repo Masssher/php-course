@@ -1,0 +1,59 @@
+* { box-sizing:border-box }
+:root { color:#203a36; background:#f8f6f0; font:16px/1.5 system-ui,sans-serif; --ink:#163f39; --line:#d7d9cf }
+body { margin:0 }
+.wrap { width:min(92%,1120px); margin:auto }
+header { border-bottom:1px solid var(--line) }
+.bar, nav, .line, .counter, .end, .bookRow { display:flex; align-items:center; gap:18px; flex-wrap:wrap }
+.bar,.bookRow { justify-content:space-between }
+.bar { padding:20px 0 }
+a { color:inherit; text-underline-offset:4px }
+nav a,.brand { text-decoration:none }
+.brand { font:bold 31px Georgia,serif; letter-spacing:-1px }
+.brand span { color:#d06240 }
+nav a:hover,.panel a:hover { text-decoration:underline }
+nav a { font-size:15px; font-weight:550 }
+.pill { background:#e4e9dc; border-radius:40px; padding:9px 16px }
+.pill b { margin-left:5px }
+h1,h2 { font-family:Georgia,serif; font-weight:normal; line-height:1.14; overflow-wrap:anywhere }
+h1 { font-size:clamp(32px,5vw,58px); margin:38px 0 32px; letter-spacing:-.04em }
+h2 { font-size:25px; margin:0 0 6px }
+main { min-height:65vh }
+.books { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px }
+.book,.line,.panel,.order { padding:24px; background:#fff; border:1px solid var(--line); border-radius:16px; min-width:0 }
+.book { display:flex; flex-direction:column; justify-content:space-between; gap:24px }
+.cover { flex:1; min-height:286px; display:flex; flex-direction:column; justify-content:space-between; position:relative;
+    padding:22px 18px 18px 28px; border-radius:2px 7px 7px 2px; color:#fff4d6; background:var(--bg); isolation:isolate;
+    box-shadow:0 6px 9px -5px #231e1955; overflow:hidden; overflow-wrap:anywhere }
+.cover::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#12171744 0%,#fff2 2%,#0002 4%,transparent 6%); pointer-events:none }
+.cover span,.cover small { font:600 12px/1.5 system-ui; letter-spacing:.06em; text-transform:uppercase }
+.cover strong { font:normal clamp(24px,2.15vw,32px)/1.1 Georgia,serif; margin-top:14px }
+.cover i { border:1px solid; color:var(--deco); height:53px; width:125px; margin:36px auto; border-radius:50%;
+    transform:rotate(-32deg); box-shadow:0 0 0 5px var(--bg),0 0 0 6px,0 0 0 11px var(--bg),0 0 0 12px,0 0 0 17px var(--bg),0 0 0 18px }
+.color0 { --bg:#82483d; --deco:#f4a888 }
+.color1 { --bg:#25536c; --deco:#edcd6c }
+.color2 { --bg:#356251; --deco:#b8d59b }
+.color3 { --bg:#54416c; --deco:#debde8 }
+.color4 { --bg:#9e432a; --deco:#ffd7a3 }
+.color5 { --bg:#242e3d; --deco:#e1ae70 }
+.bookRow b,.end strong { font-size:21px }
+button,.button { display:inline-block; border:0; border-radius:9px; padding:12px 19px; background:var(--ink); color:white; cursor:pointer;
+    font:600 15px/1.35 system-ui; text-decoration:none; text-align:center }
+button:hover,.button:hover { background:#29685e }
+.panel { max-width:530px; padding:clamp(18px,4vw,34px); display:grid; gap:18px }
+label { display:grid; gap:6px; font-size:14px; font-weight:600 }
+input { width:100%; min-width:0; padding:12px; border:1px solid #bfc8be; font:16px system-ui; border-radius:8px }
+.line { margin-bottom:12px }
+.line>div { margin-right:auto; flex:1; min-width:170px }
+.counter { gap:10px }
+.counter button { padding:8px 13px }
+.counter .remove { background:#f7e9e3; color:#853414 }
+.end { margin-top:30px; justify-content:flex-end }
+.flash { background:#e4eddd; border-radius:10px; padding:15px 20px; color:#245238 }
+.bad { color:#983d26; background:#fbe5dc }
+.order { margin-top:24px; overflow-wrap:anywhere }
+.scroll { overflow:auto }
+table { width:100%; border-collapse:collapse; margin:12px 0 22px; min-width:560px }
+td,th { padding:12px 8px; text-align:left; border-bottom:1px solid var(--line) }
+footer.wrap { border-top:1px solid var(--line); margin:60px auto 0; padding:20px 0 38px; color:#69756d; font-size:14px }
+@media(max-width:950px){.books{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.books{grid-template-columns:1fr}.bar{gap:14px}nav{gap:14px}.book,.line{padding:18px}.cover strong{font-size:29px}.counter{order:3;width:100%}.counter .remove{margin-left:auto}.pill{padding:7px 10px}}
